@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bip6kudey0mih"]
+
+[ext_resource type="PackedScene" uid="uid://183mw0n02lsj" path="res://Assets/Tree/forest_nature_set_all_in.fbx" id="1_eun11"]
+
+[node name="NewTree" type="Node3D" unique_id=1098480439]
+
+[node name="forest_nature_set_all_in" parent="." unique_id=1088946111 instance=ExtResource("1_eun11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.724361, 0, -12.716349)
