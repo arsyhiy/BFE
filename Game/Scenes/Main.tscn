@@ -1,49 +1,56 @@
 [gd_scene format=3 uid="uid://dbw8pwkyje56c"]
 
-[ext_resource type="PackedScene" uid="uid://bwggrf7sbmkcv" path="res://player/Scenes/player_character_scene.tscn" id="2_g0nht"]
+[ext_resource type="PackedScene" uid="uid://bwggrf7sbmkcv" path="res://player/Scenes/PlayerCharacter_fixed.tscn" id="2_h66oc"]
 [ext_resource type="PackedScene" uid="uid://bpy07aspasmwx" path="res://FogSystem/Scenes/fogtest.tscn" id="3_vbxeb"]
-[ext_resource type="PackedScene" uid="uid://cwiu5lhigwi1m" path="res://ForestGenerator/Scenes/ForestGeneration.tscn" id="4_aqv53"]
-[ext_resource type="Script" uid="uid://cgxc6h8m8m0gg" path="res://Gamemanager/Scripts/Gamemanager.cs" id="4_wbhe7"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_2jf48"]
-vertices = PackedVector3Array(-49.5, -1.0634804, -45.842247, -49.5, -1.0634804, 53.157753, 49.5, -1.0634804, 53.157753, 49.5, -1.0634804, -45.842247)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
-geometry_parsed_geometry_type = 1
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.18, 0.28, 0.12, 1)
 
-[sub_resource type="Curve" id="Curve_x838p"]
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector3(5000, 0.2, 5000)
 
-[sub_resource type="Curve" id="Curve_wgeqr"]
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(5000, 0.2, 5000)
+
+[sub_resource type="BoxShape3D" id="BoxShape_spawn_area"]
+size = Vector3(1000, 1, 1000)
 
 [node name="Main" type="Node3D" unique_id=1542639903]
 
 [node name="World" type="Node3D" parent="." unique_id=855266801]
+
+[node name="Ground" type="StaticBody3D" parent="World" unique_id=318555020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="World/Ground" unique_id=318555021]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="World/Ground" unique_id=318555022]
+shape = SubResource("BoxShape_ground")
+
+[node name="SpawnArea1x1Km" type="Area3D" parent="World" unique_id=318555023]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape" type="CollisionShape3D" parent="World/SpawnArea1x1Km" unique_id=318555024]
+shape = SubResource("BoxShape_spawn_area")
 
 [node name="Enviroment" type="Node3D" parent="World" unique_id=72056380]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World/Enviroment" unique_id=430540936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
 light_color = Color(0.572029, 0.4824596, 0.00841056, 1)
-light_energy = 0.1
+light_energy = 0.417
 
 [node name="Fog" parent="World/Enviroment" unique_id=1050152656 instance=ExtResource("3_vbxeb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2667713, 1.4151471, 5.9011507)
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="World" unique_id=710909810]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9750769, -3.658)
-navigation_mesh = SubResource("NavigationMesh_2jf48")
-
-[node name="ForestGeneration" parent="World" unique_id=2005693911 instance=ExtResource("4_aqv53")]
-tree_count = 3000
-forest_size = 1000.0
-
 [node name="Entities" type="Node3D" parent="." unique_id=1469519910]
 
-[node name="player" parent="Entities" unique_id=931181366 instance=ExtResource("2_g0nht")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.571843, 0)
-desired_move_speed_curve = SubResource("Curve_x838p")
-in_air_move_speed_curve = SubResource("Curve_wgeqr")
+[node name="PlayerCharacter" parent="Entities" unique_id=931181366 instance=ExtResource("2_h66oc")]
 
 [node name="Systems" type="Node3D" parent="." unique_id=2125649438]
 
 [node name="Gamemanager" type="Node3D" parent="Systems" unique_id=1427830181]
-script = ExtResource("4_wbhe7")

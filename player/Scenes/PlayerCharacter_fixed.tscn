@@ -25,6 +25,8 @@
 [ext_resource type="Script" uid="uid://cptlccjp685rs" path="res://Weapons/Scripts/Camera/viewport_camera_script.gd" id="28_1lxs5"]
 [ext_resource type="Script" uid="uid://cnpa03x4ajc8b" path="res://player/Scripts/Misc/link_component_script.gd" id="29_fd2xb"]
 [ext_resource type="Script" uid="uid://cwh0y70pui8io" path="res://player/Scripts/Misc/input_management_component_script.gd" id="30_2u811"]
+[ext_resource type="Script" uid="uid://y5ancqpk484d" path="res://Interface/HUD/Scripts/minimap.gd" id="31_minimap"]
+[ext_resource type="PackedScene" path="res://Interface/HUD/Scenes/first_person_arms.tscn" id="32_arms"]
 
 [sub_resource type="Animation" id="Animation_8yq60"]
 resource_name = "EquipAnimAssaultRifle"
@@ -313,6 +315,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+
+[node name="Minimap" type="Control" parent="HUD" unique_id=4972147]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 270.0
+offset_bottom = 290.0
+mouse_filter = 2
+script = ExtResource("31_minimap")
 
 [node name="Crosshair" type="TextureRect" parent="HUD" unique_id=1841399855]
 anchors_preset = 8
@@ -735,6 +745,8 @@ fov = 90.0
 near = 0.01
 far = 1000.0
 script = ExtResource("28_1lxs5")
+
+[node name="FirstPersonArms" parent="SubViewportContainer/SubViewport" unique_id=1225831496 instance=ExtResource("32_arms")]
 
 [node name="LinkComponent" type="Node" parent="." unique_id=2134037460]
 unique_name_in_owner = true
